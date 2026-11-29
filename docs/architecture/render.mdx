@@ -9,7 +9,7 @@ Render 是 Kernel 中最重要的模块之一。在 Vulcal Engine 中 `render` �
 
 在未来我们会实现 frame graph，我们可以在程序中内置多个 graph，可用于切换渲染管线。（虽然现在也能做到）
 
-目前 renderer 只支持 opengl 4.6，并封装在名为 gfx 中，在未来支持 vulkan 后，gfx 会变成 renderer 的 RHI。
+Vulchovy 通过 `vulchovy::rhi` 提供渲染硬件接口，目前实现 OpenGL 4.6 Core 后端。OpenGL 专用的设备创建和互操作接口位于 `vulchovy::rhi::opengl`，通用渲染接口位于 `vulchovy::render`。
 
 目前 renderer 的 shader 不支持配置，使用 blinn phong shading model ，并且目前的 shadow map 的 view 不支持随 camera 的 frustum 进行调整，这会导致只有 世界坐标中心的地方才有 shadow ，所以目前 vulcal engine 不适合制作大世界 3d 游戏。
 
