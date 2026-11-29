@@ -104,7 +104,7 @@ Ninja 等单配置生成器在配置时用 `CMAKE_BUILD_TYPE` 选择配置，程
 
 ### 着色器与图形测试
 
-Vulchovy 在构建时嵌入内置着色器。修改子模块 `modules/vulchovy/src/render/shaders/` 下的着色器后，重新构建即可更新程序。运行时无需访问源码目录或外部 GLSL 文件。
+Vulchovy 在构建时嵌入内置着色器。修改子模块 `vulcal_engine/vulchovy/src/render/shaders/` 下的着色器后，重新构建即可更新程序。运行时无需访问源码目录或外部 GLSL 文件。
 
 默认测试无需图形显示环境。要运行图形测试，配置时加上 `-DBUILD_GRAPHICS_TESTS=ON`，然后重新构建并运行 CTest。图形测试需要可用的 OpenGL 4.6 显示环境。Visual Studio 构建运行测试时，使用与构建相同的配置，例如 `ctest --test-dir build -C Debug --output-on-failure`。
 
