@@ -18,7 +18,14 @@ description: 在 Windows 和 Linux 上构建 Vulcal Engine，并将编辑器项�
 
 以下源码构建命令均在 VulcalEngine 源码根目录执行。
 
-Vulcal Engine v0.0.5 以源码形式发布。从解压后的源码包构建时，无需保留 Git 仓库历史。
+渲染库 Vulchovy 通过 Git 子模块接入。首次检出和更新已有检出时，分别执行以下命令。
+
+```bash
+git clone --recurse-submodules https://github.com/Virtual-Graphics/VulcalEngine.git
+git submodule update --init --recursive
+```
+
+第二条命令在已有的 VulcalEngine 仓库中执行。使用发布源码构建时，请选择 Releases 中附带的完整源码包，其中包含该版本锁定的 Vulchovy 源码。
 
 ### 选择构建预设
 
@@ -91,14 +98,13 @@ Ninja 等单配置生成器在配置时用 `CMAKE_BUILD_TYPE` 选择配置，程
 | `BUILD_GRAPHICS_TESTS` | `OFF` | 在启用测试时加入需要 OpenGL 4.6 上下文的图形测试。 |
 | `VULCAL_STATIC_DEPS` | `OFF` | 从源码构建随附依赖，避免发布的播放器依赖目标机器安装的 SDL3、spdlog 和 fmt。 |
 | `VULCAL_ENABLE_PROFILING` | `OFF` | 启用 Tracy 性能分析。 |
-| `VULCAL_ENABLE_GPU_PROFILING` | `ON` | 在 Tracy 启用时采集 OpenGL GPU 计时。 |
 | `TRACY_ON_DEMAND` | `ON` | 在 Tracy 启用时，默认于分析器连接后开始采集。 |
 
-有关采集时间线、GPU 计时和添加埋点，请参阅 [Tracy 性能分析](./profiling.mdx)。
+有关采集 CPU 时间线和添加埋点，请参阅 [Tracy 性能分析](./profiling.mdx)。
 
 ### 着色器与图形测试
 
-引擎在构建时嵌入内置着色器。修改 `vulcal_engine/render/shaders/` 下的着色器后，重新构建即可更新程序。运行时无需访问源码目录或外部 GLSL 文件。
+Vulchovy 在构建时嵌入内置着色器。修改子模块 `modules/vulchovy/src/render/shaders/` 下的着色器后，重新构建即可更新程序。运行时无需访问源码目录或外部 GLSL 文件。
 
 默认测试无需图形显示环境。要运行图形测试，配置时加上 `-DBUILD_GRAPHICS_TESTS=ON`，然后重新构建并运行 CTest。图形测试需要可用的 OpenGL 4.6 显示环境。Visual Studio 构建运行测试时，使用与构建相同的配置，例如 `ctest --test-dir build -C Debug --output-on-failure`。
 
